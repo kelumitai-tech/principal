@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="si" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>නවීන තාක්ෂණය පිළිබඳ විදුහල්පති දැනුවත් කිරීමේ වැඩසටහන</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Noto Sans Sinhala, Abhaya Libre & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@600;700;800&family=Noto+Sans+Sinhala:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Sinhala"', '"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Abhaya Libre"', '"Noto Sans Sinhala"', 'serif'],
+                        mono: ['"Plus Jakarta Sans"', 'monospace'],
+                    },
+                    colors: {
+                        royal: {
+                            800: '#1e1b4b',
+                            900: '#0f172a',
+                            950: '#070b19',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --bg-mesh-1: rgba(56, 189, 248, 0.12);
+            --bg-mesh-2: rgba(16, 185, 129, 0.10);
+            --bg-mesh-3: rgba(245, 158, 11, 0.08);
+        }
+
+        body {
+            font-family: 'Noto Sans Sinhala', 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Executive Gradient Mesh Background */
+        .mesh-bg {
+            background-image: 
+                radial-gradient(at 10% 15%, var(--bg-mesh-1) 0px, transparent 50%),
+                radial-gradient(at 85% 20%, var(--bg-mesh-2) 0px, transparent 50%),
+                radial-gradient(at 50% 85%, var(--bg-mesh-3) 0px, transparent 55%);
+            background-attachment: fixed;
+        }
+
+        /* Glassmorphism Utilities */
+        .glass-panel {
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        /* Hide Scrollbar on Nav */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Staggered Card Entrance */
+        .tab-content {
+            animation: slideUpFade 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Glowing Hover Border */
+        .glow-card {
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glow-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px -8px rgba(14, 165, 233, 0.25);
+        }
+
+        /* Realistic WhatsApp Wallpaper Pattern */
+        .wa-chat-bg {
+            background-color: #0b141a;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 16px 16px;
+        }
+
+        /* Confetti Particle */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            z-index: 9999;
+            pointer-events: none;
+            animation: confettiFall 3s linear forwards;
+        }
+        @keyframes confettiFall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Print Styles for A4 Action Plan */
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            body * {
+                visibility: hidden;
+            }
+            #printable-action-plan, #printable-action-plan * {
+                visibility: visible;
+                color: #0f172a !important;
+            }
+            #printable-action-plan {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white !important;
+                box-shadow: none !important;
+                border: 2px solid #1e293b !important;
+                padding: 28px !important;
+                border-radius: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800 dark:bg-[#070b19] dark:text-slate-100 mesh-bg selection:bg-cyan-500 selection:text-white">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+    <!-- ========================================================= -->
+    <!-- FLOATING EXECUTIVE GLASS NAVBAR                           -->
+    <!-- ========================================================= -->
+    <header class="sticky top-0 z-40 px-3 sm:px-6 pt-3 pb-1 no-print">
+        <div class="max-w-7xl mx-auto rounded-2xl glass-panel bg-white/85 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-700/70 shadow-xl shadow-slate-900/5 dark:shadow-black/40 transition-all">
+            
+            <!-- Top Row: Brand & Controls -->
+            <div class="px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+                <!-- Brand -->
+                <div class="flex items-center gap-3.5">
+                    <div class="relative w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-500 via-blue-600 to-indigo-700 flex items-center justify-center text-white text-xl shadow-lg shadow-cyan-500/25 shrink-0">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span class="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-emerald-400 border-2 border-white dark:border-slate-900 animate-pulse"></span>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30">
+                                විදුහල්පති නායකත්ව වැඩමුළුව
+                            </span>
+                            <span class="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-amber-600 dark:text-amber-400">
+                                <i class="fa-solid fa-sparkles"></i> SmartSoft Edition
+                            </span>
+                        </div>
+                        <h1 class="text-sm sm:text-lg md:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-0.5 leading-snug">
+                            නවීන තාක්ෂණය පිළිබඳ විදුහල්පති දැනුවත් කිරීමේ වැඩසටහන
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Right Controls: Progress Mini-Pill, Clock, Theme Toggle, Fullscreen -->
+                <div class="flex items-center gap-2 sm:gap-2.5 ml-auto sm:ml-0">
+                    <!-- Mini Workshop Progress -->
+                    <div class="hidden lg:flex items-center gap-2.5 bg-slate-100 dark:bg-slate-800/90 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">
+                        <span class="text-slate-500 dark:text-slate-400 font-medium">ප්‍රගතිය:</span>
+                        <div class="w-20 bg-slate-200 dark:bg-slate-700 rounded-full h-2 overflow-hidden">
+                            <div id="nav-progress-bar" class="bg-gradient-to-r from-cyan-500 to-emerald-400 h-2 rounded-full transition-all duration-500" style="width: 14%"></div>
+                        </div>
+                        <span id="nav-progress-text" class="font-bold text-cyan-600 dark:text-cyan-400 font-mono">14%</span>
+                    </div>
+
+                    <!-- Live Digital Clock -->
+                    <div class="hidden md:flex items-center gap-2 bg-slate-100 dark:bg-slate-800/90 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-mono font-semibold text-slate-700 dark:text-slate-200">
+                        <i class="fa-regular fa-clock text-amber-500"></i>
+                        <span id="live-clock">00:00:00</span>
+                    </div>
+
+                    <!-- Theme Toggle (Light / Dark for Bright Projector Rooms) -->
+                    <button onclick="toggleTheme()" id="theme-toggle-btn" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-amber-400 transition cursor-pointer active:scale-95" title="දීප්තිමත් / අඳුරු තේමාව මාරු කරන්න (Projector Mode)">
+                        <i class="fa-solid fa-sun" id="theme-icon"></i>
+                    </button>
+
+                    <!-- Presentation Fullscreen Mode -->
+                    <button onclick="toggleFullscreen()" id="fullscreen-btn" class="flex items-center gap-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold px-3.5 py-2 rounded-xl text-xs sm:text-sm transition shadow-md shadow-amber-500/20 active:scale-95 cursor-pointer" title="පූර්ණ තිර ඉදිරිපත් කිරීම">
+                        <i class="fa-solid fa-expand" id="fullscreen-icon"></i>
+                        <span class="hidden sm:inline" id="fullscreen-text">ඉදිරිපත් කිරීමේ මාදිලිය</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bottom Row: Scrollable Navigation Tabs -->
+            <nav class="border-t border-slate-200/70 dark:border-slate-800/90 px-3 sm:px-5 py-2">
+                <div class="flex overflow-x-auto no-scrollbar gap-1.5" id="nav-tabs">
+                    <button onclick="switchTab('agenda')" data-tab="agenda" class="nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow-md shadow-cyan-600/20 cursor-pointer">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <span>න්‍යාය පත්‍රය</span>
+                    </button>
+                    <button onclick="switchTab('ai-tools')" data-tab="ai-tools" class="nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 cursor-pointer">
+                        <i class="fa-solid fa-wand-magic-sparkles text-cyan-500"></i>
+                        <span>AI සහ නවීන මෙවලම්</span>
+                    </button>
+                    <button onclick="switchTab('whatsapp-tricks')" data-tab="whatsapp-tricks" class="nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 cursor-pointer">
+                        <i class="fa-brands fa-whatsapp text-emerald-500 text-base"></i>
+                        <span>WhatsApp උපක්‍රම</span>
+                    </button>
+                    <button onclick="switchTab('management')" data-tab="management" class="nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 cursor-pointer">
+                        <i class="fa-solid fa-school text-indigo-400"></i>
+                        <span>ඩිජිටල් කළමනාකරණය</span>
+                    </button>
+                    <button onclick="switchTab('cyber-safety')" data-tab="cyber-safety" class="nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 cursor-pointer">
+                        <i class="fa-solid fa-shield-halved text-rose-500"></i>
+                        <span>සයිබර් ආරක්ෂාව</span>
+                    </button>
+                    <button onclick="switchTab('action-plan')" data-tab="action-plan" class="nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 cursor-pointer">
+                        <i class="fa-solid fa-file-signature text-amber-500"></i>
+                        <span>ක්‍රියාකාරී සැලැස්ම</span>
+                    </button>
+                    <button onclick="switchTab('quiz')" data-tab="quiz" class="nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 cursor-pointer">
+                        <i class="fa-solid fa-trophy text-amber-400"></i>
+                        <span>ස්වයං ඇගයීම</span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- MAIN CONTENT CONTAINER                                    -->
+    <!-- ========================================================= -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-8">
+
+        <!-- ========================================================= -->
+        <!-- TAB 1: OVERVIEW & INTERACTIVE AGENDA                      -->
+        <!-- ========================================================= -->
+        <section id="tab-agenda" class="tab-content space-y-7">
+            
+            <!-- Executive Hero Banner -->
+            <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#0f172a] via-[#1e1b4b] to-[#0f2942] text-white p-6 sm:p-10 shadow-2xl border border-indigo-500/30">
+                <!-- Decorative Animated SVG Tech Rings -->
+                <div class="absolute right-0 top-0 bottom-0 w-1/2 opacity-20 pointer-events-none hidden lg:flex items-center justify-center">
+                    <svg class="w-96 h-96 animate-float" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="100" cy="100" r="85" stroke="url(#grad1)" stroke-width="1.5" stroke-dasharray="6 6"/>
+                        <circle cx="100" cy="100" r="62" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.6"/>
+                        <circle cx="100" cy="100" r="38" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4 4"/>
+                        <path d="M100 15V35M100 165V185M15 100H35M165 100H185" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+                        <defs>
+                            <linearGradient id="grad1" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#38bdf8"/>
+                                <stop offset="1" stop-color="#10b981"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+
+                <div class="relative z-10 max-w-3xl">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-bold mb-4">
+                        <i class="fa-solid fa-bolt"></i>
+                        <span>අධ්‍යාපන පරිපාලනයේ නව මානය - 2026</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight tracking-tight mb-4">
+                        ඩිජිටල් යුගයේ <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-teal-300 to-emerald-400">සුහුරු පාසල් නායකත්වය</span> සහ කෘත්‍රිම බුද්ධිය (AI)
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                        සාම්ප්‍රදායික ලිපිගොනු ක්‍රමවේදයෙන් ඔබ්බට ගොස්, කෘත්‍රිම බුද්ධිය (AI), සුහුරු WhatsApp සන්නිවේදනය සහ Cloud තාක්ෂණය භාවිතයෙන් පාසල් පරිපාලනය වඩාත් කාර්යක්ෂම, සුරක්ෂිත සහ ආකර්ෂණීය කිරීම සඳහා විදුහල්පතිවරුන් සවිබල ගැන්වීමේ ප්‍රායෝගික වැඩමුළුව.
+                    </p>
+
+                    <!-- Quick Jump Pills -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                        <button onclick="switchTab('ai-tools')" class="flex items-center gap-2.5 bg-white/10 hover:bg-white/15 border border-white/15 rounded-xl p-3 text-left transition cursor-pointer group">
+                            <span class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-300 flex items-center justify-center group-hover:scale-110 transition"><i class="fa-solid fa-robot"></i></span>
+                            <div>
+                                <span class="text-xs font-bold block text-white">AI මෙවලම්</span>
+                                <span class="text-[11px] text-slate-300">Prompts 6+</span>
+                            </div>
+                        </button>
+                        <button onclick="switchTab('whatsapp-tricks')" class="flex items-center gap-2.5 bg-white/10 hover:bg-white/15 border border-white/15 rounded-xl p-3 text-left transition cursor-pointer group">
+                            <span class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center group-hover:scale-110 transition"><i class="fa-brands fa-whatsapp"></i></span>
+                            <div>
+                                <span class="text-xs font-bold block text-white">WhatsApp</span>
+                                <span class="text-[11px] text-slate-300">පණිවිඩ සකසනය</span>
+                            </div>
+                        </button>
+                        <button onclick="switchTab('management')" class="flex items-center gap-2.5 bg-white/10 hover:bg-white/15 border border-white/15 rounded-xl p-3 text-left transition cursor-pointer group">
+                            <span class="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-300 flex items-center justify-center group-hover:scale-110 transition"><i class="fa-solid fa-cloud"></i></span>
+                            <div>
+                                <span class="text-xs font-bold block text-white">Cloud පාසල</span>
+                                <span class="text-[11px] text-slate-300">දත්ත පරිපාලනය</span>
+                            </div>
+                        </button>
+                        <button onclick="switchTab('action-plan')" class="flex items-center gap-2.5 bg-white/10 hover:bg-white/15 border border-white/15 rounded-xl p-3 text-left transition cursor-pointer group">
+                            <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center group-hover:scale-110 transition"><i class="fa-solid fa-print"></i></span>
+                            <div>
+                                <span class="text-xs font-bold block text-white">A4 සැලැස්ම</span>
+                                <span class="text-[11px] text-slate-300">PDF මුද්‍රණය</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Agenda Controls & Timeline Card -->
+            <div class="rounded-3xl glass-panel bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 p-5 sm:p-8 shadow-xl">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-800">
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2.5">
+                            <i class="fa-solid fa-timeline text-cyan-500"></i>
+                            <span>වැඩසටහන් න්‍යාය පත්‍රය (Interactive Agenda)</span>
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                            අවසන් කළ සැසි මත ක්ලික් කර වැඩසටහනේ ප්‍රගතිය සජීවීව සලකුණු කරන්න.
+                        </p>
+                    </div>
+
+                    <!-- Mode Switcher & Progress -->
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div class="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700">
+                            <button onclick="setScheduleMode('full')" id="btn-full-day" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow transition cursor-pointer">
+                                පූර්ණ දින (Full Day)
+                            </button>
+                            <button onclick="setScheduleMode('half')" id="btn-half-day" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">
+                                අර්ධ දින (Half Day)
+                            </button>
+                        </div>
+
+                        <button onclick="resetAgendaProgress()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition cursor-pointer" title="නැවත සකසන්න">
+                            <i class="fa-solid fa-rotate-left"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Full Progress Bar -->
+                <div class="my-5 bg-slate-100 dark:bg-slate-800/80 p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-700/70 flex items-center gap-4">
+                    <span class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-300 shrink-0">සැසි සම්පූර්ණ කිරීම:</span>
+                    <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-3 overflow-hidden">
+                        <div id="agenda-progress-bar" class="bg-gradient-to-r from-cyan-500 via-teal-400 to-emerald-400 h-3 rounded-full transition-all duration-500" style="width: 14%"></div>
+                    </div>
+                    <span id="agenda-progress-text" class="text-xs sm:text-sm font-extrabold text-cyan-600 dark:text-cyan-400 font-mono shrink-0">1/7</span>
+                </div>
+
+                <!-- Timeline Cards Container -->
+                <div id="agenda-timeline" class="space-y-3.5">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 2: AI & MODERN EDTECH TOOLS (BENTO GRID + GENERATOR)    -->
+        <!-- ========================================================= -->
+        <section id="tab-ai-tools" class="tab-content hidden space-y-7">
+            <div class="rounded-3xl glass-panel bg-white/90 dark:bg-slate-900/75 p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">Generative AI for School Leaders</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">AI සහ නවීන අධ්‍යාපන මෙවලම්</h2>
+                    <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base mt-1.5 max-w-2xl">
+                        විදුහල්පතිවරයෙකුගේ දෛනික පරිපාලන ලිපි, චක්‍රලේඛ සාරාංශ, ඉදිරිපත් කිරීම් සහ ශ්‍රව්‍ය-දෘශ්‍ය නිර්මාණ විනාඩි කිහිපයකින් සකස් කරන නවීනතම AI මෙවලම්.
+                    </p>
+                </div>
+                <div class="bg-amber-500/10 border border-amber-500/30 rounded-2xl px-4 py-3.5 text-xs sm:text-sm text-amber-800 dark:text-amber-200 flex items-center gap-3 shrink-0">
+                    <div class="w-9 h-9 rounded-xl bg-amber-500/20 flex items-center justify-center text-amber-500 text-lg shrink-0">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <span><strong>"Prompt පිටපත් කරන්න"</strong> ඔබා<br>Gemini හෝ ChatGPT වෙත Paste කරන්න.</span>
+                </div>
+            </div>
+
+            <!-- Bento Grid of 6 AI Tools -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="ai-tools-grid">
+                <!-- Populated via JS -->
+            </div>
+
+            <!-- Instant Sinhala Prompt Generator -->
+            <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-[#131c38] to-slate-950 text-white p-6 sm:p-8 shadow-2xl border border-cyan-500/30">
+                <div class="flex items-center gap-3.5 mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white text-xl shadow-lg shadow-cyan-500/30">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg sm:text-2xl font-extrabold">ක්ෂණික AI විධාන සකසනය (Instant Prompt Generator)</h3>
+                        <p class="text-xs sm:text-sm text-slate-300">ඔබට අවශ්‍ය පරිපාලන කාර්යය තෝරා සිංහල Prompt එක ක්ෂණිකව සකසා ගන්න.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
+                    <div>
+                        <label class="block text-xs font-semibold text-cyan-300 mb-1.5">1. කාර්යය තෝරන්න</label>
+                        <select id="prompt-task" onchange="generateCustomPrompt()" class="w-full bg-slate-800/90 border border-slate-600 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400">
+                            <option value="circular">චක්‍රලේඛ සාරාංශයක් සැකසීම</option>
+                            <option value="speech">දෙමාපිය රැස්වීම් / උත්සව කතාවක්</option>
+                            <option value="devplan">පාසල් සංවර්ධන සැලැස්මක්</option>
+                            <option value="discipline">විනය වාර්තාවක් / ප්‍රතිපත්තියක්</option>
+                            <option value="observation">පන්ති කාමර නිරීක්ෂණ ආකෘතියක්</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-cyan-300 mb-1.5">2. භාෂා විලාසය</label>
+                        <select id="prompt-tone" onchange="generateCustomPrompt()" class="w-full bg-slate-800/90 border border-slate-600 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400">
+                            <option value="formal">රාජකාරිමය සහ ගෞරවනීය (Formal)</option>
+                            <option value="inspiring">දිරිගන්වනසුලු (Inspiring)</option>
+                            <option value="concise">කෙටි සහ කරුණු වශයෙන් (Bullet Points)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-cyan-300 mb-1.5">3. පාසලේ නම</label>
+                        <input type="text" id="prompt-school" oninput="generateCustomPrompt()" placeholder="උදා: මධ්‍ය මහා විද්‍යාලය" class="w-full bg-slate-800/90 border border-slate-600 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-cyan-300 mb-1.5">4. විශේෂ කරුණු (විකල්ප)</label>
+                        <input type="text" id="prompt-details" oninput="generateCustomPrompt()" placeholder="උදා: සා.පෙළ ප්‍රතිඵල ඉහළ නැංවීම" class="w-full bg-slate-800/90 border border-slate-600 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">
+                    </div>
+                </div>
+
+                <div class="bg-slate-950/90 rounded-2xl p-4 sm:p-5 border border-slate-700/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <p id="generated-prompt-output" class="text-sm sm:text-base text-cyan-100 leading-relaxed font-normal"></p>
+                    <button onclick="copyTextFromElement('generated-prompt-output')" class="shrink-0 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl flex items-center gap-2 shadow-lg shadow-cyan-500/20 transition cursor-pointer active:scale-95">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>Prompt පිටපත් කරන්න</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 3: WHATSAPP SMART TRICKS + PHONE MOCKUP FORMATTER     -->
+        <!-- ========================================================= -->
+        <section id="tab-whatsapp-tricks" class="tab-content hidden space-y-7">
+            <!-- Emerald Banner -->
+            <div class="relative rounded-3xl overflow-hidden bg-gradient-to-r from-emerald-950 via-teal-900 to-slate-900 text-white p-6 sm:p-9 shadow-2xl border border-emerald-500/30">
+                <div class="absolute right-6 top-1/2 -translate-y-1/2 opacity-15 text-9xl pointer-events-none hidden md:block">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </div>
+                <div class="relative z-10 max-w-3xl">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/30 text-xs font-bold mb-3">
+                        <i class="fa-brands fa-whatsapp"></i> සුහුරු පාසල් සන්නිවේදන උපක්‍රම
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold">
+                        විදුහල්පතිවරුන් සඳහා WhatsApp රහස් උපක්‍රම සහ නිල සන්නිවේදනය
+                    </h2>
+                    <p class="text-emerald-100/90 text-sm sm:text-base mt-2 leading-relaxed">
+                        දෙමාපියන්ගේ දුරකථන අංකවල පෞද්ගලිකත්වය ආරක්ෂා කරමින්, නිල නිවේදන ක්‍රමවත්ව බෙදා හැරීමට සහ පරිපාලන කටයුතු වේගවත් කිරීමට WhatsApp හි සැඟවුණු විශේෂාංග භාවිතා කරමු.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 6 WhatsApp Tricks Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Trick 1 -->
+                <div class="glow-card rounded-2xl glass-panel bg-white/90 dark:bg-slate-900/75 p-6 border border-slate-200 dark:border-slate-800 shadow-md">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-users-rectangle"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-2">1. Communities සහ Channels</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+                        සියලුම පන්ති සමූහ (Class Groups) එකම වහලක් යටතට ගැනීමට <strong>WhatsApp Community</strong> භාවිතා කරන්න.
+                    </p>
+                    <div class="space-y-2 text-xs text-slate-700 dark:text-slate-300 bg-emerald-500/10 p-3.5 rounded-xl border border-emerald-500/20">
+                        <p><i class="fa-solid fa-shield-halved text-emerald-500 mr-1.5"></i><strong>අංක රහස්‍යභාවය:</strong> Announcement Group සහ Channels තුළ දෙමාපියන්ගේ දුරකථන අංක අන් අයට නොපෙනේ.</p>
+                        <p><i class="fa-solid fa-bullhorn text-emerald-500 mr-1.5"></i><strong>ඒකපාර්ශ්වික නිවේදන:</strong> Admin ට පමණක් පණිවිඩ දැමිය හැකි නිසා අනවශ්‍ය Chat පිරීම වළකී.</p>
+                    </div>
+                </div>
+
+                <!-- Trick 2 -->
+                <div class="glow-card rounded-2xl glass-panel bg-white/90 dark:bg-slate-900/75 p-6 border border-slate-200 dark:border-slate-800 shadow-md">
+                    <div class="w-12 h-12 rounded-2xl bg-teal-500/15 text-teal-600 dark:text-teal-400 flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-square-poll-vertical"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-2">2. Polls (මත විමසුම්) සහ Events</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+                        ගුරු මණ්ඩලයේ හෝ දෙමාපියන්ගේ තීරණ ක්ෂණිකව විමසීමට සහ රැස්වීම් සඳහා ස්වයංක්‍රීය සිහිකැඳවීම් යැවීමට.
+                    </p>
+                    <div class="space-y-2 text-xs text-slate-700 dark:text-slate-300 bg-teal-500/10 p-3.5 rounded-xl border border-teal-500/20">
+                        <p><i class="fa-solid fa-check-to-slot text-teal-500 mr-1.5"></i><strong>Polls:</strong> රැස්වීම් දිනයක් හෝ යෝජනාවක් සඳහා ක්ෂණික ඡන්ද විමසීමක් පැවැත්වීම.</p>
+                        <p><i class="fa-solid fa-calendar-plus text-teal-500 mr-1.5"></i><strong>Events:</strong> Group තුළ Event එකක් සෑදූ විට රැස්වීමට පෙර ස්වයංක්‍රීය Notification ලැබේ.</p>
+                    </div>
+                </div>
+
+                <!-- Trick 3 -->
+                <div class="glow-card rounded-2xl glass-panel bg-white/90 dark:bg-slate-900/75 p-6 border border-slate-200 dark:border-slate-800 shadow-md">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-2">3. Chat Lock සහ 2-Step Verification</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+                        විදුහල්පතිවරයාගේ දුරකථනය වෙනත් අයෙකු අතට පත් වුවද රහස්‍ය පරිපාලන තොරතුරු සුරක්ෂිතව තබා ගැනීම.
+                    </p>
+                    <div class="space-y-2 text-xs text-slate-700 dark:text-slate-300 bg-rose-500/10 p-3.5 rounded-xl border border-rose-500/20">
+                        <p><i class="fa-solid fa-fingerprint text-rose-500 mr-1.5"></i><strong>Chat Lock & Secret Code:</strong> විශේෂ පරිපාලන සමූහ ඇඟිලි සලකුණෙන් හෝ රහස් කේතයකින් සඟවා තැබීම.</p>
+                        <p><i class="fa-solid fa-key text-rose-500 mr-1.5"></i><strong>Two-Step Verification:</strong> ගිණුම Hack වීම වැළැක්වීමට ඉලක්කම් 6ක PIN අංකයක් දැමීම.</p>
+                    </div>
+                </div>
+
+                <!-- Trick 4 -->
+                <div class="glow-card rounded-2xl glass-panel bg-white/90 dark:bg-slate-900/75 p-6 border border-slate-200 dark:border-slate-800 shadow-md">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-thumbtack"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-2">4. Broadcast Lists සහ Pin Messages</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+                        Group එකක් නොසාදා පුද්ගලයින් රැසකට එකවර පෞද්ගලික පණිවිඩ යැවීම සහ වැදගත් චක්‍රලේඛ ඉහළින්ම රඳවා තැබීම.
+                    </p>
+                    <div class="space-y-2 text-xs text-slate-700 dark:text-slate-300 bg-amber-500/10 p-3.5 rounded-xl border border-amber-500/20">
+                        <p><i class="fa-solid fa-paper-plane text-amber-500 mr-1.5"></i><strong>Broadcast Lists:</strong> අංශ ප්‍රධානීන්ට පෞද්ගලික Chat එකක් ලෙසින්ම එකවර පණිවිඩ යැවීම.</p>
+                        <p><i class="fa-solid fa-map-pin text-amber-500 mr-1.5"></i><strong>Pin Messages:</strong> විභාග කාලසටහන් දින 30ක් දක්වා Group එකේ ඉහළින්ම Pin කර තැබීම.</p>
+                    </div>
+                </div>
+
+                <!-- Trick 5 -->
+                <div class="glow-card rounded-2xl glass-panel bg-white/90 dark:bg-slate-900/75 p-6 border border-slate-200 dark:border-slate-800 shadow-md">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-laptop-file"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-2">5. WhatsApp Web සහ HD Document Scan</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+                        කාර්යාල පරිගණකය හරහා වේගයෙන් ලිපි යතුරුලියනය කිරීම සහ ලේඛනවල පැහැදිලි බව නොනැසී යැවීම.
+                    </p>
+                    <div class="space-y-2 text-xs text-slate-700 dark:text-slate-300 bg-blue-500/10 p-3.5 rounded-xl border border-blue-500/20">
+                        <p><i class="fa-solid fa-file-pdf text-blue-500 mr-1.5"></i><strong>Built-in Scan & HD:</strong> වෙනත් App නොමැතිව WhatsApp තුළින්ම ලිපි Scan කර PDF/HD ලෙස යැවීම.</p>
+                        <p><i class="fa-solid fa-desktop text-blue-500 mr-1.5"></i><strong>Linked Devices:</strong> දුරකථනය අන්තර්ජාලයට සම්බන්ධ නැති විටදී පවා පරිගණකයෙන් භාවිතා කිරීම.</p>
+                    </div>
+                </div>
+
+                <!-- Trick 6 -->
+                <div class="glow-card rounded-2xl glass-panel bg-white/90 dark:bg-slate-900/75 p-6 border border-slate-200 dark:border-slate-800 shadow-md">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-500/15 text-purple-600 dark:text-purple-400 flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-font"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-2">6. Text Formatting සහ Disappearing</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+                        නිල නිවේදන කියවීමට පහසු වන සේ අකුරු හැඩගැන්වීම සහ දුරකථනයේ Storage පිරීම පාලනය කිරීම.
+                    </p>
+                    <div class="space-y-2 text-xs text-slate-700 dark:text-slate-300 bg-purple-500/10 p-3.5 rounded-xl border border-purple-500/20">
+                        <p><i class="fa-solid fa-bold text-purple-500 mr-1.5"></i><strong>අකුරු හැඩතල:</strong> <code>*තද අකුරු*</code> (Bold), <code>_ඇල අකුරු_</code> (Italic) සහ <code>- ලැයිස්තු</code> භාවිතය.</p>
+                        <p><i class="fa-solid fa-clock-rotate-left text-purple-500 mr-1.5"></i><strong>Disappearing Messages:</strong> තාවකාලික පණිවිඩ දින 7කින් ස්වයංක්‍රීයව මැකී යන සේ සැකසීම.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Official WhatsApp Message Formatter with Live Smartphone Mockup -->
+            <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-[#0d2420] to-slate-950 text-white p-6 sm:p-8 shadow-2xl border border-emerald-500/30">
+                <div class="flex items-center gap-3.5 mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500 flex items-center justify-center text-slate-950 text-2xl shadow-lg shadow-emerald-500/30">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg sm:text-2xl font-extrabold">නිල WhatsApp පණිවිඩ සකසනය (Live Smartphone Preview)</h3>
+                        <p class="text-xs sm:text-sm text-emerald-200/80">තොරතුරු ඇතුළත් කර දකුණු පස ජංගම දුරකථන තිරයෙන් පෙරදසුන බලා Copy කරන්න හෝ කෙලින්ම WhatsApp වෙත යවන්න.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Left Form Controls -->
+                    <div class="lg:col-span-6 space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-emerald-300 mb-1.5">1. නිවේදන ආකෘතිය තෝරන්න</label>
+                            <select id="wa-template-type" onchange="generateWhatsAppMessage()" class="w-full bg-slate-800/90 border border-slate-600 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400">
+                                <option value="holiday">හදිසි පාසල් නිවාඩු දැනුම්දීමක්</option>
+                                <option value="meeting">දෙමාපිය / ගුරු රැස්වීම් කැඳවීමක්</option>
+                                <option value="exam">වාර විභාග කාලසටහන් දැනුම්දීමක්</option>
+                                <option value="event">විශේෂ පාසල් වැඩසටහන් / ශ්‍රමදාන නිවේදනයක්</option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div>
+                                <label class="block text-xs font-bold text-emerald-300 mb-1.5">2. පාසලේ නම</label>
+                                <input type="text" id="wa-school-name" oninput="generateWhatsAppMessage()" placeholder="උදා: මධ්‍ය මහා විද්‍යාලය" class="w-full bg-slate-800/90 border border-slate-600 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-emerald-300 mb-1.5">3. දිනය සහ වේලාව</label>
+                                <input type="text" id="wa-date-time" oninput="generateWhatsAppMessage()" placeholder="උදා: 2026.12.10 පෙ.ව. 8.30" class="w-full bg-slate-800/90 border border-slate-600 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div>
+                                <label class="block text-xs font-bold text-emerald-300 mb-1.5">4. ස්ථානය (අදාළ නම්)</label>
+                                <input type="text" id="wa-venue" oninput="generateWhatsAppMessage()" placeholder="උදා: ප්‍රධාන රැස්වීම් ශාලාව" class="w-full bg-slate-800/90 border border-slate-600 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-emerald-300 mb-1.5">5. විශේෂ සටහනක් (විකල්ප)</label>
+                                <input type="text" id="wa-extra-note" oninput="generateWhatsAppMessage()" placeholder="උදා: දෙමාපිය පැමිණීම අනිවාර්ය වේ." class="w-full bg-slate-800/90 border border-slate-600 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400">
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="pt-2 flex flex-wrap gap-3">
+                            <button onclick="copyWhatsAppMessage()" class="flex-1 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold px-4 py-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 transition cursor-pointer active:scale-95">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>පණිවිඩය පිටපත් කරන්න</span>
+                            </button>
+                            <button onclick="openInWhatsApp()" class="flex-1 bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/40 font-bold px-4 py-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer active:scale-95">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                                <span>WhatsApp තුළ විවෘත කරන්න</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Realistic Smartphone Mockup -->
+                    <div class="lg:col-span-6 flex justify-center">
+                        <div class="w-full max-w-[360px] rounded-[2.5rem] bg-slate-950 p-3 border-[5px] border-slate-700 shadow-2xl relative">
+                            <!-- Phone Speaker Notch -->
+                            <div class="w-24 h-4 bg-slate-800 rounded-full mx-auto mb-2"></div>
+                            
+                            <!-- WhatsApp Top Header inside Phone -->
+                            <div class="bg-[#1f2c34] px-3.5 py-2.5 rounded-t-2xl flex items-center justify-between border-b border-slate-700/70">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-8 h-8 rounded-full bg-emerald-600 flex items-center justify-center text-white text-xs font-bold">
+                                        <i class="fa-solid fa-school"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-bold text-white leading-tight">පාසල් නිල ප්‍රජාව (Community)</p>
+                                        <p class="text-[10px] text-emerald-400">Announcements • Admin Only</p>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-ellipsis-vertical text-slate-400 text-xs"></i>
+                            </div>
+
+                            <!-- WhatsApp Chat Body -->
+                            <div class="wa-chat-bg p-3.5 min-h-[270px] max-h-[340px] overflow-y-auto rounded-b-2xl flex flex-col justify-end">
+                                <div class="bg-[#005c4b] text-white rounded-2xl rounded-tr-none p-3.5 shadow-md relative text-xs sm:text-[13px] leading-relaxed">
+                                    <div id="wa-formatted-preview" class="space-y-1"></div>
+                                    <div class="flex items-center justify-end gap-1 mt-1.5 text-[10px] text-emerald-200/80">
+                                        <span id="wa-msg-time">08:30 AM</span>
+                                        <i class="fa-solid fa-check-double text-cyan-300"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 4: DIGITAL SCHOOL MANAGEMENT                          -->
+        <!-- ========================================================= -->
+        <section id="tab-management" class="tab-content hidden space-y-7">
+            <div class="rounded-3xl glass-panel bg-white/90 dark:bg-slate-900/75 p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-lg">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-500">Smart School Administration</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">ඩිජිටල් පාසල් කළමනාකරණ පද්ධති</h2>
+                <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base mt-1.5">
+                    කඩදාසි ලිපිගොනු ගොඩගැසීම වෙනුවට දත්ත මත පදනම් වූ (Data-Driven) කාර්යක්ෂම පාසල් පරිපාලනයකට පිවිසෙමු.
+                </p>
+            </div>
+
+            <!-- 4 Pillars Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Pillar 1 -->
+                <div class="glow-card rounded-2xl glass-panel bg-white/90 dark:bg-slate-900/75 p-6 border border-slate-200 dark:border-slate-800 shadow-md">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center text-2xl shrink-0">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">1. Cloud ලේඛනාගාරය (Google Drive)</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+                                පාසලේ සියලුම චක්‍රලේඛ, ගුරු තොරතුරු, ශිෂ්‍ය ලේඛන සහ වාර්ෂික සැලසුම් වලාකුළු (Cloud) තාක්ෂණය ඔස්සේ සුරක්ෂිතව ගබඩා කිරීම.
+                            </p>
+                            <ul class="mt-3 space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-cyan-500"></i> ඕනෑම තැනක සිට ජංගම දුරකථනයෙන් ලිපිගොනු පරීක්ෂා කිරීම</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-cyan-500"></i> ස්වාභාවික විපත් හෝ වේයන්ගෙන් ලිපිගොනු විනාශ වීම වැළැක්වීම</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-cyan-500"></i> කලාප/පළාත් කාර්යාල වෙත ක්ෂණිකව දත්ත යොමු කිරීම</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="glow-card rounded-2xl glass-panel bg-white/90 dark:bg-slate-900/75 p-6 border border-slate-200 dark:border-slate-800 shadow-md">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-teal-500/15 text-teal-600 dark:text-teal-400 flex items-center justify-center text-2xl shrink-0">
+                            <i class="fa-solid fa-qrcode"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">2. සුහුරු පැමිණීමේ පද්ධති (Smart Attendance)</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+                                QR කේත, RFID කාඩ්පත් හෝ Fingerprint යන්ත්‍ර මගින් සිසුන්ගේ සහ ගුරුවරුන්ගේ පැමිණීම ස්වයංක්‍රීයව සටහන් කිරීම.
+                            </p>
+                            <ul class="mt-3 space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-teal-500"></i> දරුවා පාසලට පැමිණි විගස දෙමාපියන්ට SMS/WhatsApp පණිවිඩයක්</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-teal-500"></i> දෛනික පැමිණීමේ ප්‍රතිශතය එසැණින් විදුහල්පති තිරයේ දිස්වීම</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-teal-500"></i> මාසික පැමිණීමේ වාර්තා ස්වයංක්‍රීයව සැකසීම</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="glow-card rounded-2xl glass-panel bg-white/90 dark:bg-slate-900/75 p-6 border border-slate-200 dark:border-slate-800 shadow-md">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center text-2xl shrink-0">
+                            <i class="fa-solid fa-chart-pie"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">3. මාර්ගගත ලකුණු විශ්ලේෂණය (Marks Analytics)</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+                                Google Sheets හෝ Excel Dashboards භාවිතයෙන් වාර විභාග සහ සා.පෙළ / උ.පෙළ ප්‍රතිඵල සජීවීව විශ්ලේෂණය කිරීම.
+                            </p>
+                            <ul class="mt-3 space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-500"></i> දුර්වල සාධන මට්ටම් ඇති විෂයයන් සහ පන්ති හඳුනා ගැනීම</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-500"></i> එක් එක් සිසුවාගේ ප්‍රගතිය ප්‍රස්ථාර මගින් නිරීක්ෂණය කිරීම</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-500"></i> පාසල් සංවර්ධන සැලසුම් සඳහා නිවැරදි දත්ත පදනමක් ලබා ගැනීම</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pillar 4 -->
+                <div class="glow-card rounded-2xl glass-panel bg-white/90 dark:bg-slate-900/75 p-6 border border-slate-200 dark:border-slate-800 shadow-md">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-purple-500/15 text-purple-600 dark:text-purple-400 flex items-center justify-center text-2xl shrink-0">
+                            <i class="fa-solid fa-calendar-days"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">4. ස්වයංක්‍රීය කාලසටහන් (Automated Timetables)</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+                                FET හෝ aSc TimeTables මෘදුකාංග මගින් කාලච්ඡේද ගැටුම්වලින් තොරව පාසල් කාලසටහන් සහ ආදේශන (Relief) සැකසීම.
+                            </p>
+                            <ul class="mt-3 space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-purple-500"></i> දින ගණනක් ගතවන කාලසටහන් සැකසීම විනාඩි 10කින් අවසන් කිරීම</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-purple-500"></i> ගුරු නිවාඩු දිනවල ආදේශන කාලච්ඡේද සාධාරණව බෙදා හැරීම</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-purple-500"></i> විද්‍යාගාර සහ ක්‍රීඩා පිටි භාවිතය විධිමත් කිරීම</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Side-by-Side Visual Comparison Cards -->
+            <div class="rounded-3xl glass-panel bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden">
+                <div class="bg-gradient-to-r from-slate-900 to-indigo-950 text-white px-6 py-4 flex items-center justify-between">
+                    <h3 class="font-extrabold text-base sm:text-lg">සාම්ප්‍රදායික ක්‍රමය vs නවීන ඩිජිටල් පාසල</h3>
+                    <span class="text-xs bg-white/10 px-3 py-1 rounded-full text-cyan-300">සංසන්දනය</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-700">
+                                <th class="py-3.5 px-6 font-extrabold">පරිපාලන ක්ෂේත්‍රය</th>
+                                <th class="py-3.5 px-6 font-extrabold text-rose-600 dark:text-rose-400"><i class="fa-solid fa-xmark mr-1.5"></i>සාම්ප්‍රදායික ක්‍රමය</th>
+                                <th class="py-3.5 px-6 font-extrabold text-emerald-600 dark:text-emerald-400"><i class="fa-solid fa-check mr-1.5"></i>ඩිජිටල් පාසල</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                            <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
+                                <td class="py-3.5 px-6 font-bold text-slate-900 dark:text-white">කාලසටහන් සැකසීම</td>
+                                <td class="py-3.5 px-6 text-slate-500 dark:text-slate-400">දින ගණනාවක් අතින් ලිවීම (ගැටුම් ඇතිවේ)</td>
+                                <td class="py-3.5 px-6 text-slate-800 dark:text-slate-200 font-semibold">FET / aSc TimeTables මගින් විනාඩි කිහිපයකින්</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
+                                <td class="py-3.5 px-6 font-bold text-slate-900 dark:text-white">විභාග ප්‍රතිඵල විශ්ලේෂණය</td>
+                                <td class="py-3.5 px-6 text-slate-500 dark:text-slate-400">ලකුණු පොත්වලින් අතින් එකතු කිරීම</td>
+                                <td class="py-3.5 px-6 text-slate-800 dark:text-slate-200 font-semibold">Google Sheets මගින් ස්වයංක්‍රීය ප්‍රස්ථාර සහ සාමාන්‍යයන්</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
+                                <td class="py-3.5 px-6 font-bold text-slate-900 dark:text-white">දෙමාපිය සන්නිවේදනය</td>
+                                <td class="py-3.5 px-6 text-slate-500 dark:text-slate-400">මුද්‍රිත ලිපි යැවීම (වියදම් සහ ප්‍රමාදය)</td>
+                                <td class="py-3.5 px-6 text-slate-800 dark:text-slate-200 font-semibold">WhatsApp Communities හරහා ක්ෂණික නිල නිවේදන</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
+                                <td class="py-3.5 px-6 font-bold text-slate-900 dark:text-white">ලිපිගොනු සුරක්ෂිතතාව</td>
+                                <td class="py-3.5 px-6 text-slate-500 dark:text-slate-400">කබඩ්වල ගොඩගැසීම (වේයන්/තෙතමනයෙන් හානි වේ)</td>
+                                <td class="py-3.5 px-6 text-slate-800 dark:text-slate-200 font-semibold">Google Drive Cloud තුළ සදාකාලිකව සුරක්ෂිතයි</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 5: CYBER SECURITY & ETHICS                            -->
+        <!-- ========================================================= -->
+        <section id="tab-cyber-safety" class="tab-content hidden space-y-7">
+            <!-- Red/Rose Alert Banner -->
+            <div class="rounded-3xl bg-gradient-to-r from-rose-950 via-slate-900 to-indigo-950 text-white p-6 sm:p-8 shadow-2xl border border-rose-500/30 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="flex items-start gap-4 max-w-2xl">
+                    <div class="w-14 h-14 rounded-2xl bg-rose-500/20 border border-rose-400/40 flex items-center justify-center text-rose-400 text-2xl shrink-0">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold">සයිබර් ආරක්ෂාව සහ ඩිජිටල් ආචාර ධර්ම</h2>
+                        <p class="text-slate-300 text-sm sm:text-base mt-1.5 leading-relaxed">
+                            තාක්ෂණය පාසලට හඳුන්වා දීමේදී සිසුන්ගේ පෞද්ගලිකත්වය, දත්ත ආරක්ෂාව සහ සදාචාරාත්මක භාවිතය තහවුරු කිරීම විදුහල්පතිවරයාගේ ප්‍රමුඛ වගකීමකි.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- SLCERT Emergency Helpline Card -->
+                <div class="bg-rose-500/15 border border-rose-400/40 rounded-2xl p-4 sm:p-5 shrink-0 backdrop-blur-md">
+                    <div class="flex items-center gap-2 text-rose-300 text-xs font-bold uppercase tracking-wider mb-1">
+                        <i class="fa-solid fa-phone-volume animate-bounce"></i> හදිසි සයිබර් උපකාරක සේවාව
+                    </div>
+                    <p class="text-lg font-extrabold text-white">Sri Lanka CERT | CC</p>
+                    <p class="text-sm font-mono font-bold text-amber-300 mt-0.5">ක්ෂණික ඇමතුම්: 101 / 011-2691692</p>
+                    <p class="text-[11px] text-slate-300 mt-1">සමාජ මාධ්‍ය ගැටලු සහ සයිබර් හිරිහැර සඳහා</p>
+                </div>
+            </div>
+
+            <!-- Interactive Security Checklist + Cards -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left: Interactive Security Audit Checklist -->
+                <div class="lg:col-span-5 rounded-2xl glass-panel bg-white/90 dark:bg-slate-900/75 p-6 border border-slate-200 dark:border-slate-800 shadow-lg">
+                    <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-1 flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-rose-500"></i>
+                        <span>පාසල් සයිබර් ආරක්ෂණ පිරික්සුම් ලැයිස්තුව</span>
+                    </h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">ඔබේ පාසල තුළ දැනටමත් ක්‍රියාත්මක වන කරුණු සලකුණු කර බලන්න:</p>
+                    
+                    <div class="space-y-2.5" id="cyber-checklist">
+                        <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                            <input type="checkbox" onchange="updateCyberScore()" class="mt-1 w-4 h-4 accent-rose-500 rounded">
+                            <span class="text-xs sm:text-sm text-slate-700 dark:text-slate-200">පාසල් පරිගණක විද්‍යාගාරයේ SafeSearch / Content Filtering සක්‍රීය කර ඇත.</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                            <input type="checkbox" onchange="updateCyberScore()" class="mt-1 w-4 h-4 accent-rose-500 rounded">
+                            <span class="text-xs sm:text-sm text-slate-700 dark:text-slate-200">විදුහල්පති නිල WhatsApp සහ Email ගිණුම් සඳහා 2-Step Verification යොදා ඇත.</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                            <input type="checkbox" onchange="updateCyberScore()" class="mt-1 w-4 h-4 accent-rose-500 rounded">
+                            <span class="text-xs sm:text-sm text-slate-700 dark:text-slate-200">සිසුන්ගේ ඡායාරූප සමාජ මාධ්‍යවල පළ කිරීමේදී දෙමාපිය අවසරය ලබා ගනී.</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                            <input type="checkbox" onchange="updateCyberScore()" class="mt-1 w-4 h-4 accent-rose-500 rounded">
+                            <span class="text-xs sm:text-sm text-slate-700 dark:text-slate-200">පාසල් දත්ත නිතිපතා Cloud (Google Drive) වෙත Backup කරනු ලැබේ.</span>
+                        </label>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs font-bold">
+                        <span class="text-slate-500 dark:text-slate-400">ආරක්ෂණ සූදානම:</span>
+                        <span id="cyber-score-badge" class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-500">0 / 4 සම්පූර්ණයි</span>
+                    </div>
+                </div>
+
+                <!-- Right: 3 Core Ethical & Legal Pillars -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="rounded-2xl glass-panel bg-white/90 dark:bg-slate-900/75 p-5 border border-slate-200 dark:border-slate-800 shadow-md flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-scale-balanced"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-extrabold text-base text-slate-900 dark:text-white">පුද්ගලික දත්ත ආරක්ෂණ පනත (PDPA) සහ සිසුන්ගේ පෞද්ගලිකත්වය</h4>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                                සිසුන්ගේ ජාතික හැඳුනුම්පත් අංක, ලිපිනයන්, සෞඛ්‍ය වාර්තා සහ දෙමාපියන්ගේ දුරකථන අංක පොදු සමාජ මාධ්‍යවල හෝ අනාරක්ෂිත AI මෙවලම්වල ඇතුළත් කිරීමෙන් වළකින්න.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl glass-panel bg-white/90 dark:bg-slate-900/75 p-5 border border-slate-200 dark:border-slate-800 shadow-md flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-extrabold text-base text-slate-900 dark:text-white">වගකීම්සහගත AI භාවිතය (Ethical AI)</h4>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                                AI මගින් ලබා දෙන තොරතුරු නිල චක්‍රලේඛ සමඟ සසඳා තහවුරු (Fact-Check) කරගන්න. AI යනු ගුරුවරයාගේ නිර්මාණශීලීත්වයට අත්වැලක් මිස ගුරුවරයා වෙනුවට ආදේශකයක් නොවේ.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl glass-panel bg-white/90 dark:bg-slate-900/75 p-5 border border-slate-200 dark:border-slate-800 shadow-md flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-hand-holding-heart"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-extrabold text-base text-slate-900 dark:text-white">සයිබර් හිරිහැර (Cyberbullying) වැළැක්වීම</h4>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                                අන්තර්ජාලය හරහා සිසුන්ට සිදුවන මානසික පීඩා හඳුනා ගැනීමට පාසල් උපදේශන ඒකකය සවිබල ගන්වන්න. සිසුන් සහ දෙමාපියන් සඳහා වාර්ෂිකව සයිබර් දැනුවත් කිරීමේ වැඩසටහන් පවත්වන්න.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 6: SCHOOL ACTION PLAN BUILDER (A4 PRINTABLE)           -->
+        <!-- ========================================================= -->
+        <section id="tab-action-plan" class="tab-content hidden space-y-7">
+            <div class="rounded-3xl glass-panel bg-white/90 dark:bg-slate-900/75 p-6 border border-slate-200 dark:border-slate-800 shadow-lg flex flex-wrap items-center justify-between gap-4 no-print">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-500">Digital Transformation Commitment</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">පාසල් ඩිජිටල් ක්‍රියාකාරී සැලැස්ම (A4 නිල සහතිකය)</h2>
+                    <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm mt-1">
+                        ඔබේ පාසල තුළ ඉදිරි දින 30 සහ දින 90 තුළ ක්‍රියාත්මක කරන ව්‍යාපෘති තෝරා නිල ලේඛනය මුද්‍රණය කරගන්න.
+                    </p>
+                </div>
+                <button onclick="window.print()" class="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-extrabold px-5 py-3 rounded-xl text-sm flex items-center gap-2 shadow-lg shadow-amber-500/20 transition cursor-pointer active:scale-95">
+                    <i class="fa-solid fa-print"></i>
+                    <span>A4 සැලැස්ම මුද්‍රණය කරන්න / PDF</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-7">
+                <!-- Left Input Controls (No Print) -->
+                <div class="lg:col-span-5 rounded-3xl glass-panel bg-white/90 dark:bg-slate-900/75 p-6 border border-slate-200 dark:border-slate-800 shadow-lg space-y-5 no-print">
+                    <h3 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-3">
+                        1. පාසලේ මූලික තොරතුරු
+                    </h3>
+                    
+                    <div class="space-y-3.5">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">පාසලේ නම</label>
+                            <input type="text" id="plan-school-name" oninput="updateActionPlanPreview()" placeholder="උදා: ශ්‍රී සුමංගල මහා විද්‍යාලය" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">විදුහල්පතිතුමා / තුමිය</label>
+                                <input type="text" id="plan-principal-name" oninput="updateActionPlanPreview()" placeholder="නම ඇතුළත් කරන්න" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">අධ්‍යාපන කලාපය</label>
+                                <input type="text" id="plan-zone" oninput="updateActionPlanPreview()" placeholder="උදා: බුත්තල / මොණරාගල" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-3 pt-1">
+                        2. ක්‍රියාත්මක කිරීමට තෝරාගන්නා වැඩසටහන්
+                    </h3>
+                    <div id="action-items-checklist" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Right Live Printable A4 Sheet Preview -->
+                <div class="lg:col-span-7">
+                    <div id="printable-action-plan" class="bg-white text-slate-900 rounded-2xl p-7 sm:p-10 border-2 border-slate-300 shadow-2xl min-h-[580px] flex flex-col justify-between relative">
+                        <!-- Decorative Corner Border -->
+                        <div class="border-2 border-slate-800/80 p-5 sm:p-7 h-full flex flex-col justify-between rounded-lg">
+                            <div>
+                                <!-- Official Header -->
+                                <div class="border-b-2 border-slate-800 pb-4 mb-5 flex items-center justify-between gap-4">
+                                    <div>
+                                        <span class="text-[11px] font-extrabold uppercase tracking-widest text-teal-700 block">
+                                            නවීන තාක්ෂණය පිළිබඳ විදුහල්පති නායකත්ව වැඩමුළුව - 2026
+                                        </span>
+                                        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1" id="preview-school-name">
+                                            [පාසලේ නම ඇතුළත් කරන්න]
+                                        </h3>
+                                        <p class="text-xs text-slate-600 mt-1.5">
+                                            අධ්‍යාපන කලාපය: <span id="preview-zone" class="font-bold text-slate-900">....................</span> &nbsp;|&nbsp; 
+                                            විදුහල්පති: <span id="preview-principal" class="font-bold text-slate-900">....................</span>
+                                        </p>
+                                    </div>
+                                    <div class="w-14 h-14 rounded-2xl bg-slate-900 text-amber-400 flex items-center justify-center text-2xl shrink-0">
+                                        <i class="fa-solid fa-award"></i>
+                                    </div>
+                                </div>
+
+                                <div class="bg-slate-100 border-l-4 border-teal-700 px-4 py-2.5 mb-4">
+                                    <h4 class="font-extrabold text-xs sm:text-sm text-slate-900">
+                                        ඩිජිටල් පාසල් පරිවර්තන ක්‍රියාකාරී සැලැස්ම (දින 30 - 90 ඉලක්ක)
+                                    </h4>
+                                </div>
+
+                                <div id="preview-selected-list" class="space-y-2.5 text-xs sm:text-sm text-slate-800">
+                                    <!-- Dynamic items appear here -->
+                                </div>
+                            </div>
+
+                            <!-- Signature Footer -->
+                            <div class="mt-10 pt-5 border-t border-slate-300 flex items-end justify-between text-xs text-slate-600">
+                                <div>
+                                    <p class="font-semibold">සකස් කළ දිනය: <span id="preview-date" class="text-slate-900"></span></p>
+                                    <p class="text-[10px] text-slate-400 mt-0.5">SmartSoft Principal Leadership Initiative</p>
+                                </div>
+                                <div class="text-center">
+                                    <div class="w-44 border-b border-dashed border-slate-600 mb-1.5"></div>
+                                    <p class="font-bold text-slate-900">විදුහල්පති අත්සන සහ නිල මුද්‍රාව</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 7: INTERACTIVE QUIZ + CONFETTI CELEBRATION            -->
+        <!-- ========================================================= -->
+        <section id="tab-quiz" class="tab-content hidden space-y-7">
+            <div class="max-w-3xl mx-auto">
+                <div class="rounded-3xl glass-panel bg-white/90 dark:bg-slate-900/75 p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-xl">
+                    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5 mb-6">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-500">Self-Assessment Challenge</span>
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">වැඩමුළු ස්වයං ඇගයීම (Quiz)</h2>
+                            <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm mt-1">
+                                AI මෙවලම්, WhatsApp පරිපාලනය, ඩිජිටල් කළමනාකරණය සහ සයිබර් ආරක්ෂාව පිළිබඳ ඔබේ දැනුම පරීක්ෂා කරන්න.
+                            </p>
+                        </div>
+                        <span class="bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/30 font-extrabold px-4 py-2 rounded-2xl text-xs sm:text-sm">
+                            ප්‍රශ්න 7 කි
+                        </span>
+                    </div>
+
+                    <div id="quiz-container" class="space-y-5">
+                        <!-- Populated via JS -->
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
+                        <button onclick="submitQuiz()" id="submit-quiz-btn" class="bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-extrabold px-6 py-3 rounded-xl text-sm shadow-lg shadow-cyan-600/20 transition cursor-pointer active:scale-95">
+                            පිළිතුරු පරීක්ෂා කර ලකුණු බලන්න
+                        </button>
+                        <button onclick="resetQuiz()" class="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white underline cursor-pointer">
+                            නැවත උත්සාහ කරන්න
+                        </button>
+                    </div>
+
+                    <!-- Score Result Banner -->
+                    <div id="quiz-result-box" class="hidden mt-6 p-6 rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white border border-cyan-500/40 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">ඇගයීම් ප්‍රතිඵලය</span>
+                            <h3 class="text-xl font-extrabold text-amber-400 mt-0.5" id="quiz-score-title">විශිෂ්ටයි!</h3>
+                            <p class="text-xs sm:text-sm text-slate-200 mt-1 leading-relaxed" id="quiz-score-feedback"></p>
+                        </div>
+                        <div class="px-5 py-3 rounded-2xl bg-white/10 border border-white/15 text-center shrink-0">
+                            <span class="text-3xl sm:text-4xl font-extrabold text-emerald-400 font-mono" id="quiz-score-number">0/7</span>
+                            <span class="block text-[10px] uppercase tracking-wider text-slate-300 mt-0.5">ලකුණු</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- ATTRIBUTION FOOTER                                        -->
+    <!-- ========================================================= -->
+    <footer class="mt-auto border-t border-slate-200/80 dark:border-slate-800/80 bg-white/60 dark:bg-slate-950/70 backdrop-blur-md py-5 text-center text-xs sm:text-sm no-print">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-slate-600 dark:text-slate-400">
+            <p class="font-medium">නවීන තාක්ෂණය පිළිබඳ විදුහල්පති දැනුවත් කිරීමේ වැඩසටහන</p>
+            <p class="font-bold text-slate-800 dark:text-slate-200 tracking-wide">&copy; 2026 | Kelum Konara | SmartSoft</p>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT LOGIC                                          -->
+    <!-- ========================================================= -->
+    <script>
+        // 1. DATA DEFINITIONS
+        const agendaData = {
+            full: [
+                { id: 1, time: "08:30 - 09:00", title: "ලියාපදිංචිය සහ පිළිගැනීම", desc: "සහභාගී වන විදුහල්පතිවරුන් ලියාපදිංචි කිරීම සහ උදෑසන තේ පැන් සංග්‍රහය.", speaker: "සංවිධායක කමිටුව", icon: "fa-clipboard-user", completed: true },
+                { id: 2, time: "09:00 - 09:30", title: "සමාරම්භක සැසිය සහ අරමුණු පැහැදිලි කිරීම", desc: "ඩිජිටල් යුගයේ පාසල් නායකත්වයේ අවශ්‍යතාවය පිළිබඳ ආරම්භක දේශනය.", speaker: "අධ්‍යාපන අධ්‍යක්ෂ", icon: "fa-microphone-lines", completed: false },
+                { id: 3, time: "09:30 - 11:00", title: "කෘත්‍රිම බුද්ධිය (AI) සහ නවීන පාසල් පරිපාලනය", desc: "Gemini, NotebookLM, Gamma වැනි AI මෙවලම් පරිපාලනයට සහ ඉගැන්වීමට යොදාගැනීම.", speaker: "Kelum Konara (SmartSoft)", icon: "fa-robot", completed: false },
+                { id: 4, time: "11:00 - 12:30", title: "WhatsApp සුහුරු උපක්‍රම සහ ඩිජිටල් කළමනාකරණය", desc: "WhatsApp Communities, Polls, Cloud ලේඛනාගාර සහ සුහුරු පැමිණීමේ පද්ධති.", speaker: "තාක්ෂණික සම්පත්දායක", icon: "fa-brands fa-whatsapp", completed: false },
+                { id: 5, time: "12:30 - 01:30", title: "දිවා භෝජන විවේකය", desc: "සුහද හමුව සහ දිවා භෝජනය.", speaker: "විවේකය", icon: "fa-utensils", completed: false },
+                { id: 6, time: "01:30 - 02:45", title: "සයිබර් ආරක්ෂාව සහ ඩිජිටල් ආචාර ධර්ම", desc: "සිසුන්ගේ දත්ත සුරක්ෂිත කිරීම, PDPA පනත සහ සයිබර් හිරිහැර වැළැක්වීම.", speaker: "සයිබර් ආරක්ෂණ විශේෂඥ", icon: "fa-shield-halved", completed: false },
+                { id: 7, time: "02:45 - 04:00", title: "A4 ක්‍රියාකාරී සැලැස්ම සැකසීම සහ සමාප්තිය", desc: "තම පාසල සඳහා දින 30-90 ඩිජිටල් ක්‍රියාකාරී සැලැස්ම සකස් කර මුද්‍රණය කිරීම.", speaker: "සියලුම විදුහල්පතිවරුන්", icon: "fa-award", completed: false }
+            ],
+            half: [
+                { id: 1, time: "08:30 - 09:00", title: "ලියාපදිංචිය සහ සමාරම්භය", desc: "වැඩමුළුව ආරම්භ කිරීම සහ ඩිජිටල් පාසල් දැක්ම හඳුන්වා දීම.", speaker: "සංවිධායක කමිටුව", icon: "fa-clipboard-user", completed: true },
+                { id: 2, time: "09:00 - 10:15", title: "පරිපාලනය සඳහා කෘත්‍රිම බුද්ධිය (AI for Principals)", desc: "Gemini, NotebookLM සහ Gamma භාවිතයෙන් ලිපි සහ සැලසුම් සැකසීම.", speaker: "Kelum Konara (SmartSoft)", icon: "fa-robot", completed: false },
+                { id: 3, time: "10:15 - 10:30", title: "තේ පැන් විවේකය", desc: "කෙටි විවේකය.", speaker: "විවේකය", icon: "fa-mug-hot", completed: false },
+                { id: 4, time: "10:30 - 11:45", title: "WhatsApp සුහුරු උපක්‍රම, Cloud සහ සයිබර් ආරක්ෂාව", desc: "WhatsApp Communities භාවිතය, Cloud ලේඛනාගාර සහ පාසල් දත්ත ආරක්ෂාව.", speaker: "තාක්ෂණික සම්පත්දායක", icon: "fa-brands fa-whatsapp", completed: false },
+                { id: 5, time: "11:45 - 12:30", title: "පාසල් ක්‍රියාකාරී සැලැස්ම සැකසීම සහ ඇගයීම", desc: "ඉදිරි දින 90 සඳහා පාසල් සැලැස්ම සකස් කිරීම සහ ස්වයං ඇගයීම.", speaker: "විදුහල්පතිවරුන්", icon: "fa-award", completed: false }
+            ]
+        };
+
+        const aiToolsData = [
+            {
+                name: "Google Gemini",
+                badge: "පරිපාලන සහායක",
+                accent: "from-blue-500 to-cyan-500",
+                icon: "fa-solid fa-sparkles",
+                desc: "රාජකාරි ලිපි, වාර්තා, චක්‍රලේඛ සාරාංශ සහ පාසල් සංවර්ධන යෝජනා සිංහලෙන් ක්ෂණිකව සකස් කර ගැනීමට.",
+                prompt: "ශ්‍රී ලංකාවේ රජයේ පාසලක විදුහල්පතිවරයෙකු ලෙස, පාසල් පරිසරය පිරිසිදුව තබා ගැනීම සහ ඩෙංගු මර්දන වැඩසටහනක් පැවැත්වීම පිළිබඳව දෙමාපියන් දැනුවත් කිරීමේ නිල ලිපියක් සිංහලෙන් කෙටුම්පත් කරන්න."
+            },
+            {
+                name: "Google NotebookLM",
+                badge: "ලේඛන විශ්ලේෂණය",
+                accent: "from-emerald-500 to-teal-500",
+                icon: "fa-solid fa-book-open-reader",
+                desc: "දීර්ඝ අධ්‍යාපන චක්‍රලේඛ හෝ PDF ලේඛන ඇතුළත් කර, ඒවායින් අවශ්‍ය කරුණු පමණක් ප්‍රශ්න අසමින් ක්ෂණිකව සොයා ගැනීමට.",
+                prompt: "අධ්‍යාපන අමාත්‍යාංශයේ මෙම චක්‍රලේඛය කියවා, විදුහල්පතිවරයෙකු විසින් ක්‍රියාත්මක කළ යුතු ප්‍රධාන පියවර 5ක් කරුණු වශයෙන් සාරාංශ කරන්න."
+            },
+            {
+                name: "Gamma App",
+                badge: "ක්ෂණික Presentations",
+                accent: "from-purple-500 to-indigo-500",
+                icon: "fa-solid fa-display",
+                desc: "ගුරු රැස්වීම් හෝ පාසල් සංවර්ධන කමිටු සඳහා අවශ්‍ය ඉදිරිපත් කිරීම් (Slides) තත්පර 30කින් නිර්මාණය කර ගැනීමට.",
+                prompt: "පාසලේ සා.පෙළ ප්‍රතිඵල ඉහළ නැංවීම සඳහා ගුරු මණ්ඩලය දැනුවත් කිරීමේ Slide 8ක ඉදිරිපත් කිරීමක් (Presentation Outline) සිංහලෙන් සකස් කරන්න."
+            },
+            {
+                name: "HeyGen / AI Video",
+                badge: "වීඩියෝ නිවේදන",
+                accent: "from-rose-500 to-pink-500",
+                icon: "fa-solid fa-video",
+                desc: "පාසලේ විශේෂ දැනුම්දීම් සහ සුබ පැතුම් වීඩියෝ පණිවිඩ ලෙස සකස් කර දෙමාපිය සමූහ වෙත යොමු කිරීමට.",
+                prompt: "නව පාසල් වාරය ආරම්භයේදී සිසුන් සහ දෙමාපියන් පිළිගැනීම සඳහා තත්පර 45ක ආකර්ෂණීය වීඩියෝ පිටපතක් (Video Script) සිංහලෙන් ලියා දෙන්න."
+            },
+            {
+                name: "Suno AI",
+                badge: "පාසල් ගීත සහ නිර්මාණ",
+                accent: "from-amber-500 to-orange-500",
+                icon: "fa-solid fa-music",
+                desc: "පාසල් උත්සව, ළමා දින වැඩසටහන් සහ විෂය සමගාමී ක්‍රියාකාරකම් සඳහා තේමා ගීත සහ සංගීත ඛණ්ඩ නිර්මාණය කිරීමට.",
+                prompt: "පරිසරය සුරැකීම සහ ගස් සිටුවීම පිළිබඳව ප්‍රාථමික සිසුන්ට ගායනා කළ හැකි සරල, රිද්මයානුකූල සිංහල තේමා ගීතයක පද මාලාවක් ලියන්න."
+            },
+            {
+                name: "Google Workspace AI",
+                badge: "දත්ත සහ Forms",
+                accent: "from-cyan-500 to-blue-600",
+                icon: "fa-solid fa-table-cells",
+                desc: "Google Sheets සහ Forms භාවිතයෙන් විභාග ලකුණු විශ්ලේෂණය කිරීමට සහ ස්වයංක්‍රීය වාර්තා සැකසීමට.",
+                prompt: "10 ශ්‍රේණියේ සිසුන්ගේ වාර විභාග ලකුණු විශ්ලේෂණය කිරීමට Google Sheets හි භාවිතා කළ හැකි සූත්‍ර (Formulas) සහ ප්‍රස්ථාර වර්ග පැහැදිලි කරන්න."
+            }
+        ];
+
+        const actionPlanOptions = [
+            { id: "ap1", title: "දෙමාපියන්ගේ දුරකථන අංක සුරැකෙන පරිදි නිල WhatsApp Community සහ Channel පද්ධතියක් ආරම්භ කිරීම.", timeline: "දින 14 තුළ" },
+            { id: "ap2", title: "පාසලේ සියලුම චක්‍රලේඛ, ගුරු තොරතුරු සහ ලිපිගොනු Google Drive (Cloud) පද්ධතියකට ඇතුළත් කිරීම.", timeline: "දින 30 තුළ" },
+            { id: "ap3", title: "ගුරු මණ්ඩලය සඳහා AI මෙවලම් (Gemini, NotebookLM) පිළිබඳ ප්‍රායෝගික වැඩමුළුවක් පැවැත්වීම.", timeline: "දින 30 තුළ" },
+            { id: "ap4", title: "විදුහල්පති නිල WhatsApp සහ Email ගිණුම් සඳහා Two-Step Verification ආරක්ෂාව සක්‍රීය කිරීම.", timeline: "අදම" },
+            { id: "ap5", title: "වාර විභාග ප්‍රතිඵල විශ්ලේෂණය සඳහා Google Sheets / Excel Dashboard ක්‍රමවේදයක් හඳුන්වා දීම.", timeline: "දින 60 තුළ" },
+            { id: "ap6", title: "පාසල් පරිගණක විද්‍යාගාරය සඳහා සයිබර් ආරක්ෂණ සහ අන්තර්ජාල භාවිත ප්‍රතිපත්තියක් (AUP) ස්ථාපිත කිරීම.", timeline: "දින 45 තුළ" },
+            { id: "ap7", title: "සිසුන් සහ දෙමාපියන් සඳහා 'සුරක්ෂිත අන්තර්ජාල භාවිතය' පිළිබඳ දැනුවත් කිරීමේ සැසියක් පැවැත්වීම.", timeline: "දින 90 තුළ" }
+        ];
+
+        const quizQuestions = [
+            {
+                q: "1. දෙමාපියන්ගේ දුරකථන අංක අන් අයට නොපෙනෙන පරිදි පාසලේ සියලුම පන්ති සමූහ (Class Groups) එකම තැනකට සම්බන්ධ කිරීමට වඩාත් සුදුසු WhatsApp විශේෂාංගය කුමක්ද?",
+                options: [
+                    "සාමාන්‍ය WhatsApp Group එකක් සෑදීම",
+                    "WhatsApp Community සහ Channels භාවිතා කිරීම",
+                    "WhatsApp Status පමණක් භාවිතා කිරීම"
+                ],
+                answer: 1,
+                exp: "WhatsApp Community Announcement Group සහ Channels තුළ සාමාජිකයින්ගේ දුරකථන අංක අන් අයට නොපෙනෙන සේ ආරක්ෂා වේ."
+            },
+            {
+                q: "2. විදුහල්පතිවරයාගේ WhatsApp ගිණුම වෙනත් අයෙකු විසින් අනවසරයෙන් ලබා ගැනීම (Hacking) වැළැක්වීමට අනිවාර්යයෙන්ම සක්‍රීය කළ යුතු ආරක්ෂක පියවර කුමක්ද?",
+                options: [
+                    "Two-Step Verification (පියවර දෙකේ සත්‍යාපනය - PIN අංකය)",
+                    "Last Seen සැමට විවෘත කර තැබීම",
+                    "සියලුම ඡායාරූප Auto-Download වීමට සැලැස්වීම"
+                ],
+                answer: 0,
+                exp: "Two-Step Verification මගින් ඉලක්කම් 6ක රහස් PIN අංකයක් ලබා දෙන බැවින් වෙනත් අයෙකුට ගිණුමට ඇතුළු විය නොහැක."
+            },
+            {
+                q: "3. දීර්ඝ අධ්‍යාපන චක්‍රලේඛ හෝ PDF ලේඛන ඇතුළත් කර, ඒවායින් අවශ්‍ය කරුණු පමණක් ප්‍රශ්න අසමින් ක්ෂණිකව සොයා ගැනීමට වඩාත් සුදුසු Google AI මෙවලම කුමක්ද?",
+                options: [
+                    "Suno AI",
+                    "Google NotebookLM",
+                    "Windows Paint"
+                ],
+                answer: 1,
+                exp: "Google NotebookLM මගින් ඔබ ඇතුළත් කරන PDF ලේඛන පමණක් පදනම් කරගෙන නිවැරදි සාරාංශ ලබා දෙයි."
+            },
+            {
+                q: "4. කෘත්‍රිම බුද්ධි (AI) මෙවලම් භාවිතයේදී විදුහල්පතිවරයෙකු වශයෙන් වඩාත් සැලකිලිමත් විය යුතු කරුණ කුමක්ද?",
+                options: [
+                    "සිසුන්ගේ සහ ගුරුවරුන්ගේ පෞද්ගලික/රහස්‍ය දත්ත පොදු AI මෙවලම් වෙත ඇතුළත් නොකිරීම",
+                    "AI මගින් ලබා දෙන සියලුම තොරතුරු කිසිදු පරීක්ෂාවකින් තොරව 100%ක් නිවැරදි යැයි පිළිගැනීම",
+                    "ගුරුවරුන් වෙනුවට AI පමණක් යොදාගෙන පන්ති පැවැත්වීම"
+                ],
+                answer: 0,
+                exp: "PDPA පනතට අනුව සිසුන්ගේ සහ ගුරුවරුන්ගේ පෞද්ගලික තොරතුරු පොදු AI පද්ධතිවලට ඇතුළත් නොකළ යුතුය."
+            },
+            {
+                q: "5. පාසලේ වැදගත් ලිපිගොනු Cloud (Google Drive) තුළ ගබඩා කිරීමේ ප්‍රධානතම වාසිය කුමක්ද?",
+                options: [
+                    "අන්තර්ජාලය නොමැතිව පමණක් භාවිතා කළ හැකි වීම",
+                    "ඕනෑම තැනක සිට ආරක්ෂිතව ප්‍රවේශ විය හැකි වීම සහ ලිපිගොනු විනාශ වීම වැළැක්වීම",
+                    "පරිගණකයේ මතකය සම්පූර්ණයෙන් පිරී යාම"
+                ],
+                answer: 1,
+                exp: "Cloud ගබඩා කිරීම මගින් ස්වාභාවික විපත්වලින් ලිපිගොනු ආරක්ෂා වන අතර ඕනෑම තැනක සිට පරීක්ෂා කළ හැක."
+            },
+            {
+                q: "6. පාසලේ සිසුන් සම්බන්ධ සයිබර් හිරිහැර (Cyberbullying) හෝ සමාජ මාධ්‍ය ගැටලුවකදී සහාය ලබා ගත හැකි ශ්‍රී ලංකාවේ නිල ආයතනය කුමක්ද?",
+                options: [
+                    "ශ්‍රී ලංකා මහ බැංකුව",
+                    "Sri Lanka CERT (පරිගණක හදිසි ප්‍රතිචාර සංසදය - 101)",
+                    "කාලගුණ විද්‍යා දෙපාර්තමේන්තුව"
+                ],
+                answer: 1,
+                exp: "Sri Lanka CERT (ක්ෂණික ඇමතුම් 101 / 011-2691692) සයිබර් ආරක්ෂණ ගැටලු සඳහා නිල සහාය ලබා දෙයි."
+            },
+            {
+                q: "7. WhatsApp පණිවිඩයක් තුළ වචනයක් තද අකුරින් (Bold) පෙන්වීමට එම වචනය දෙපස යෙදිය යුතු සංකේතය කුමක්ද?",
+                options: [
+                    "*වචනය* (තරු ලකුණ)",
+                    "#වචනය# (හෑෂ් ලකුණ)",
+                    "@වචනය@ (ඇට් ලකුණ)"
+                ],
+                answer: 0,
+                exp: "වචනයක් දෙපස * (තරු ලකුණ) යෙදීමෙන් Bold ලෙසත්, _ (Underscore) යෙදීමෙන් Italic ලෙසත් දිස්වේ."
+            }
+        ];
+
+        // 2. INITIALIZATION
+        let currentScheduleMode = 'full';
+
+        window.onload = function() {
+            startLiveClock();
+            renderAgenda();
+            renderAITools();
+            generateCustomPrompt();
+            generateWhatsAppMessage();
+            renderActionPlanChecklist();
+            updateActionPlanPreview();
+            renderQuiz();
+
+            const today = new Date();
+            document.getElementById('preview-date').textContent = today.toLocaleDateString('si-LK', { year: 'numeric', month: 'long', day: 'numeric' });
+        };
+
+        // 3. THEME, NAVIGATION & FULLSCREEN
+        function toggleTheme() {
+            const htmlEl = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            
+            if (htmlEl.classList.contains('dark')) {
+                htmlEl.classList.remove('dark');
+                icon.classList.replace('fa-sun', 'fa-moon');
+                showToast("දීප්තිමත් තේමාව (Projector Light Mode) සක්‍රීය කරන ලදී.", "info");
+            } else {
+                htmlEl.classList.add('dark');
+                icon.classList.replace('fa-moon', 'fa-sun');
+                showToast("අඳුරු තේමාව (Executive Dark Mode) සක්‍රීය කරන ලදී.", "info");
+            }
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById(`tab-${tabId}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.className = "nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow-md shadow-cyan-600/20 cursor-pointer";
+                } else {
+                    btn.className = "nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 cursor-pointer";
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleFullscreen() {
+            const docEl = document.documentElement;
+            const icon = document.getElementById('fullscreen-icon');
+            const text = document.getElementById('fullscreen-text');
+
+            if (!document.fullscreenElement) {
+                if (docEl.requestFullscreen) {
+                    docEl.requestFullscreen().catch(() => {
+                        showToast("ඔබගේ බ්‍රව්සරය මගින් පූර්ණ තිර මාදිලිය සීමා කර ඇත.", "warning");
+                    });
+                }
+                icon.classList.replace('fa-expand', 'fa-compress');
+                text.textContent = "සාමාන්‍ය මාදිලිය";
+            } else {
+                if (document.exitFullscreen) document.exitFullscreen();
+                icon.classList.replace('fa-compress', 'fa-expand');
+                text.textContent = "ඉදිරිපත් කිරීමේ මාදිලිය";
+            }
+        }
+
+        function startLiveClock() {
+            const clockEl = document.getElementById('live-clock');
+            const waTimeEl = document.getElementById('wa-msg-time');
+            setInterval(() => {
+                const now = new Date();
+                clockEl.textContent = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                if (waTimeEl) {
+                    waTimeEl.textContent = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+                }
+            }, 1000);
+        }
+
+        // 4. AGENDA LOGIC
+        function setScheduleMode(mode) {
+            currentScheduleMode = mode;
+            const btnFull = document.getElementById('btn-full-day');
+            const btnHalf = document.getElementById('btn-half-day');
+
+            if (mode === 'full') {
+                btnFull.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow transition cursor-pointer";
+                btnHalf.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition cursor-pointer";
+            } else {
+                btnHalf.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow transition cursor-pointer";
+                btnFull.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition cursor-pointer";
+            }
+            renderAgenda();
+        }
+
+        function renderAgenda() {
+            const list = agendaData[currentScheduleMode];
+            const container = document.getElementById('agenda-timeline');
+            container.innerHTML = '';
+
+            let completedCount = 0;
+
+            list.forEach((item, index) => {
+                if (item.completed) completedCount++;
+
+                const iconClass = item.icon.startsWith('fa-brands') ? item.icon : `fa-solid ${item.icon}`;
+                const card = document.createElement('div');
+                card.onclick = () => toggleAgendaItem(index);
+                card.className = `p-4 sm:p-5 rounded-2xl border transition-all cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+                    item.completed 
+                    ? 'bg-emerald-500/10 border-emerald-500/40' 
+                    : 'bg-white/70 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700/80 hover:border-cyan-500/60 hover:shadow-md'
+                }`;
+
+                card.innerHTML = `
+                    <div class="flex items-start gap-4">
+                        <div class="mt-0.5 w-7 h-7 rounded-xl flex items-center justify-center shrink-0 transition ${
+                            item.completed ? 'bg-emerald-500 text-slate-950 font-bold shadow' : 'border-2 border-slate-300 dark:border-slate-600 text-transparent'
+                        }">
+                            <i class="fa-solid fa-check text-xs"></i>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                                <span class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-slate-900 text-cyan-300 font-mono">
+                                    <i class="fa-regular fa-clock mr-1 text-amber-400"></i>${item.time}
+                                </span>
+                                <span class="w-6 h-6 rounded-lg bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center text-xs">
+                                    <i class="${iconClass}"></i>
+                                </span>
+                                ${item.completed ? '<span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-300 bg-emerald-500/15 px-2.5 py-0.5 rounded-full">සම්පූර්ණයි</span>' : ''}
+                            </div>
+                            <h4 class="text-base sm:text-lg font-extrabold ${item.completed ? 'text-slate-500 dark:text-slate-400 line-through' : 'text-slate-900 dark:text-white'}">
+                                ${item.title}
+                            </h4>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">${item.desc}</p>
+                        </div>
+                    </div>
+                    <div class="sm:text-right shrink-0 pl-11 sm:pl-0">
+                        <span class="text-[11px] text-slate-400 block">මෙහෙයවීම:</span>
+                        <span class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200">${item.speaker}</span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            const percent = Math.round((completedCount / list.length) * 100);
+            document.getElementById('agenda-progress-bar').style.width = `${percent}%`;
+            document.getElementById('agenda-progress-text').textContent = `${completedCount}/${list.length}`;
+            
+            // Sync top navbar mini progress
+            document.getElementById('nav-progress-bar').style.width = `${percent}%`;
+            document.getElementById('nav-progress-text').textContent = `${percent}%`;
+        }
+
+        function toggleAgendaItem(index) {
+            agendaData[currentScheduleMode][index].completed = !agendaData[currentScheduleMode][index].completed;
+            renderAgenda();
+        }
+
+        function resetAgendaProgress() {
+            agendaData[currentScheduleMode].forEach(item => item.completed = false);
+            renderAgenda();
+            showToast("න්‍යාය පත්‍රයේ ප්‍රගතිය නැවත සකසන ලදී.", "info");
+        }
+
+        // 5. AI TOOLS & PROMPT GENERATOR
+        function renderAITools() {
+            const grid = document.getElementById('ai-tools-grid');
+            grid.innerHTML = '';
+
+            aiToolsData.forEach((tool, idx) => {
+                const promptId = `tool-prompt-${idx}`;
+                const card = document.createElement('div');
+                card.className = "glow-card rounded-2xl glass-panel bg-white/90 dark:bg-slate-900/75 p-6 border border-slate-200 dark:border-slate-800 shadow-md flex flex-col justify-between";
+                
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center gap-3.5 mb-3.5">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${tool.accent} text-white flex items-center justify-center text-xl shadow-md shrink-0">
+                                <i class="${tool.icon}"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white leading-tight">${tool.name}</h3>
+                                <span class="inline-block mt-1 text-[11px] font-bold text-cyan-700 dark:text-cyan-300 bg-cyan-500/15 px-2.5 py-0.5 rounded-full border border-cyan-500/25">${tool.badge}</span>
+                            </div>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">${tool.desc}</p>
+                    </div>
+
+                    <div class="bg-slate-100/90 dark:bg-slate-950/80 rounded-xl p-3.5 border border-slate-200 dark:border-slate-800">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-[11px] font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider">ආදර්ශ විධානය:</span>
+                            <button onclick="copyTextFromElement('${promptId}')" class="text-xs font-bold text-cyan-700 dark:text-cyan-300 hover:bg-cyan-500/15 flex items-center gap-1.5 bg-white dark:bg-slate-800 px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 transition cursor-pointer active:scale-95">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>Prompt පිටපත් කරන්න</span>
+                            </button>
+                        </div>
+                        <p id="${promptId}" class="text-xs text-slate-800 dark:text-slate-200 italic leading-relaxed">"${tool.prompt}"</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function generateCustomPrompt() {
+            const task = document.getElementById('prompt-task').value;
+            const tone = document.getElementById('prompt-tone').value;
+            const school = document.getElementById('prompt-school').value.trim() || "අපගේ පාසල";
+            const details = document.getElementById('prompt-details').value.trim();
+
+            const toneMap = {
+                formal: "ඉතා ගෞරවනීය සහ රාජකාරිමය භාෂා විලාසයකින්",
+                inspiring: "දෙමාපියන් සහ ගුරුවරුන් දිරිගන්වනසුලු භාෂා විලාසයකින්",
+                concise: "ඉතා කෙටි, පැහැදිලි සහ කරුණු වශයෙන් (Bullet Points)"
+            };
+
+            const taskMap = {
+                circular: `${school} හි විදුහල්පතිවරයා ලෙස, අධ්‍යාපන අමාත්‍යාංශ චක්‍රලේඛයක ප්‍රධාන කරුණු ගුරු මණ්ඩලයට පැහැදිලි කිරීම සඳහා සාරාංශ වාර්තාවක් සිංහලෙන් සකස් කරන්න.`,
+                speech: `${school} හි විදුහල්පතිවරයා ලෙස, දෙමාපිය රැස්වීමකදී දරුවන්ගේ අධ්‍යාපන ප්‍රගතිය සහ නවීන තාක්ෂණය භාවිතය පිළිබඳව පවත්වනු ලබන විනාඩි 5ක කතාවක් සිංහලෙන් ලියා දෙන්න.`,
+                devplan: `${school} සඳහා ඉදිරි වසරක පාසල් සංවර්ධන සැලැස්මක් (School Development Plan) ප්‍රධාන අංශ 5ක් යටතේ ඉලක්ක සහ ක්‍රියාකාරකම් සහිතව සිංහලෙන් සකස් කරන්න.`,
+                discipline: `${school} තුළ සිසුන්ගේ ජංගම දුරකථන සහ අන්තර්ජාල භාවිතය විධිමත් කිරීම සහ විනය ආරක්ෂා කිරීම සඳහා සුදුසු ප්‍රතිපත්ති වාර්තාවක් කරුණු 6කින් සකස් කරන්න.`,
+                observation: `${school} හි පන්ති කාමරයක ගුරුවරයෙකුගේ ඉගැන්වීමේ ක්‍රියාවලිය ඇගයීම සඳහා භාවිතා කළ හැකි ප්‍රායෝගික නිරීක්ෂණ ආකෘති පත්‍රයක් (Lesson Observation Rubric) සකස් කරන්න.`
+            };
+
+            let finalPrompt = `${taskMap[task]} `;
+            if (details) {
+                finalPrompt += `මෙහිදී "${details}" යන කරුණ පිළිබඳව විශේෂ අවධානයක් යොමු කරන්න. `;
+            }
+            finalPrompt += `මෙය ${toneMap[tone]} සකස් කරන්න.`;
+
+            document.getElementById('generated-prompt-output').textContent = finalPrompt;
+        }
+
+        // 6. WHATSAPP MESSAGE FORMATTER & LIVE PHONE PREVIEW
+        let rawWhatsAppText = "";
+
+        function generateWhatsAppMessage() {
+            const type = document.getElementById('wa-template-type').value;
+            const school = document.getElementById('wa-school-name').value.trim() || "අපගේ විද්‍යාලය";
+            const dateTime = document.getElementById('wa-date-time').value.trim() || "ඉදිරි සතිය තුළ";
+            const venue = document.getElementById('wa-venue').value.trim() || "පාසල් ප්‍රධාන ශාලාව";
+            const extra = document.getElementById('wa-extra-note').value.trim();
+
+            if (type === "holiday") {
+                rawWhatsAppText = `🏫 *${school} - විශේෂ නිවාඩු නිවේදනයයි*\n\n` +
+                    `හිතවත් දෙමාපියනි,\n\n` +
+                    `අධ්‍යාපන අමාත්‍යාංශයේ උපදෙස් පරිදි *${dateTime}* දින පාසලට විශේෂ නිවාඩු දිනයක් බව කාරුණිකව දන්වා සිටිමු.\n\n` +
+                    `• _නැවත පාසල් ආරම්භ වන දිනය පසුව දැනුම් දෙනු ලැබේ._\n` +
+                    (extra ? `• *විශේෂ සටහන:* ${extra}\n` : ``) +
+                    `\nමෙයට,\n*විදුහල්පති*`;
+            } else if (type === "meeting") {
+                rawWhatsAppText = `📢 *${school} - දෙමාපිය රැස්වීම*\n\n` +
+                    `හිතවත් දෙමාපියනි,\n\n` +
+                    `දරුවන්ගේ අධ්‍යයන ප්‍රගතිය සහ ඉදිරි පාසල් සංවර්ධන කටයුතු පිළිබඳව සාකච්ඡා කිරීම සඳහා විශේෂ රැස්වීමක් පැවැත්වේ.\n\n` +
+                    `📅 *දිනය සහ වේලාව:* ${dateTime}\n` +
+                    `📍 *ස්ථානය:* ${venue}\n` +
+                    (extra ? `⚠️ *විශේෂ:* _${extra}_\n` : ``) +
+                    `\nසියලුම දෙමාපියන් නියමිත වේලාවට සහභාගී වන මෙන් කාරුණිකව ඉල්ලා සිටිමු.\n\n` +
+                    `මෙයට,\n*විදුහල්පති*`;
+            } else if (type === "exam") {
+                rawWhatsAppText = `📝 *${school} - වාර විභාග කාලසටහන*\n\n` +
+                    `හිතවත් දෙමාපියනි / සිසුනි,\n\n` +
+                    `මෙවර වාර විභාගය *${dateTime}* දින සිට *${venue}* හිදී ආරම්භ වන බව දන්වා සිටිමු.\n\n` +
+                    `• සිසුන් පෙ.ව. 7.30 ට පෙර පාසලට පැමිණිය යුතුය.\n` +
+                    `• අවශ්‍ය ලිපිද්‍රව්‍ය රැගෙන ඒමට කටයුතු කරන්න.\n` +
+                    (extra ? `• *සටහන:* _${extra}_\n` : ``) +
+                    `\nසියලුම දරුවන්ට සුබ පැතුම්!\n*විදුහල්පති*`;
+            } else {
+                rawWhatsAppText = `🌟 *${school} - විශේෂ නිවේදනය*\n\n` +
+                    `හිතවත් දෙමාපියනි / ආදි ශිෂ්‍යයනි,\n\n` +
+                    `පාසලේ අභිවෘද්ධිය වෙනුවෙන් සංවිධානය කරන විශේෂ වැඩසටහන සඳහා ඔබ සැමට ආරාධනා කරමු.\n\n` +
+                    `🗓️ *දිනය සහ වේලාව:* ${dateTime}\n` +
+                    `📍 *ස්ථානය:* ${venue}\n` +
+                    (extra ? `📌 *විස්තර:* _${extra}_\n` : ``) +
+                    `\nඔබගේ සහයෝගය අපි ඉතා අගය කොට සලකමු.\n\n` +
+                    `මෙයට,\n*විදුහල්පති*`;
+            }
+
+            // Render HTML-formatted version inside Smartphone Mockup
+            const formattedHTML = rawWhatsAppText
+                .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+                .replace(/\*([^*]+)\*/g, '<strong class="font-bold text-white">$1</strong>')
+                .replace(/_([^_]+)_/g, '<em class="italic text-emerald-100">$1</em>')
+                .replace(/\n/g, '<br>');
+
+            document.getElementById('wa-formatted-preview').innerHTML = formattedHTML;
+        }
+
+        function copyWhatsAppMessage() {
+            if (!rawWhatsAppText) return;
+            const tempTextArea = document.createElement("textarea");
+            tempTextArea.value = rawWhatsAppText;
+            tempTextArea.style.position = "fixed";
+            tempTextArea.style.left = "-9999px";
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            try {
+                document.execCommand('copy');
+                showToast("WhatsApp පණිවිඩය පිටපත් කර ගන්නා ලදී! දැන් Community වෙත Paste කරන්න.", "success");
+            } catch (err) {
+                showToast("පිටපත් කිරීමට නොහැකි විය.", "warning");
+            }
+            document.body.removeChild(tempTextArea);
+        }
+
+        function openInWhatsApp() {
+            if (!rawWhatsAppText) return;
+            const encoded = encodeURIComponent(rawWhatsAppText);
+            window.open(`https://api.whatsapp.com/send?text=${encoded}`, '_blank', 'noopener,noreferrer');
+        }
+
+        // 7. CYBER SECURITY CHECKLIST SCORE
+        function updateCyberScore() {
+            const total = document.querySelectorAll('#cyber-checklist input[type="checkbox"]').length;
+            const checked = document.querySelectorAll('#cyber-checklist input[type="checkbox"]:checked').length;
+            const badge = document.getElementById('cyber-score-badge');
+            badge.textContent = `${checked} / ${total} සම්පූර්ණයි`;
+            
+            if (checked === total) {
+                badge.className = "px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400";
+            } else {
+                badge.className = "px-3 py-1 rounded-full bg-rose-500/15 text-rose-500";
+            }
+        }
+
+        // 8. ACTION PLAN BUILDER
+        function renderActionPlanChecklist() {
+            const container = document.getElementById('action-items-checklist');
+            container.innerHTML = '';
+
+            actionPlanOptions.forEach((item, index) => {
+                const isChecked = index < 4 ? 'checked' : '';
+                const div = document.createElement('label');
+                div.className = "flex items-start gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 hover:border-cyan-500/60 cursor-pointer transition";
+                div.innerHTML = `
+                    <input type="checkbox" value="${item.id}" onchange="updateActionPlanPreview()" ${isChecked} class="mt-1 w-4 h-4 accent-cyan-600 rounded cursor-pointer">
+                    <div class="text-xs sm:text-sm">
+                        <span class="text-slate-800 dark:text-slate-100 font-semibold block">${item.title}</span>
+                        <span class="text-[11px] text-cyan-600 dark:text-cyan-400 font-bold mt-0.5 inline-block">ඉලක්කය: ${item.timeline}</span>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function updateActionPlanPreview() {
+            const schoolName = document.getElementById('plan-school-name').value.trim() || "[පාසලේ නම ඇතුළත් කරන්න]";
+            const principalName = document.getElementById('plan-principal-name').value.trim() || "....................";
+            const zoneName = document.getElementById('plan-zone').value.trim() || "....................";
+
+            document.getElementById('preview-school-name').textContent = schoolName;
+            document.getElementById('preview-principal').textContent = principalName;
+            document.getElementById('preview-zone').textContent = zoneName;
+
+            const checkedBoxes = Array.from(document.querySelectorAll('#action-items-checklist input[type="checkbox"]:checked')).map(cb => cb.value);
+            const previewList = document.getElementById('preview-selected-list');
+            previewList.innerHTML = '';
+
+            if (checkedBoxes.length === 0) {
+                previewList.innerHTML = `<p class="text-slate-400 italic text-center py-10">වම්පස ඇති ලැයිස්තුවෙන් ඔබේ පාසලට අදාළ වැඩසටහන් තෝරන්න...</p>`;
+                return;
+            }
+
+            checkedBoxes.forEach((id, idx) => {
+                const item = actionPlanOptions.find(opt => opt.id === id);
+                if (item) {
+                    const row = document.createElement('div');
+                    row.className = "p-2.5 rounded-lg border border-slate-300 bg-slate-50 flex items-start justify-between gap-3";
+                    row.innerHTML = `
+                        <div class="flex items-start gap-2.5">
+                            <span class="font-extrabold text-teal-700">${idx + 1}.</span>
+                            <span class="font-medium text-slate-900">${item.title}</span>
+                        </div>
+                        <span class="text-[11px] font-bold bg-white border border-slate-300 px-2 py-0.5 rounded shrink-0 text-slate-700">${item.timeline}</span>
+                    `;
+                    previewList.appendChild(row);
+                }
+            });
+        }
+
+        // 9. QUIZ & CONFETTI CELEBRATION
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+
+            quizQuestions.forEach((qObj, qIndex) => {
+                const qDiv = document.createElement('div');
+                qDiv.className = "p-5 rounded-2xl bg-slate-50/90 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80";
+                
+                let optionsHTML = '';
+                qObj.options.forEach((opt, optIndex) => {
+                    optionsHTML += `
+                        <label id="q-${qIndex}-opt-${optIndex}" class="flex items-center gap-3 p-3 mt-2 rounded-xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 hover:border-cyan-500 cursor-pointer transition text-xs sm:text-sm">
+                            <input type="radio" name="quiz-q-${qIndex}" value="${optIndex}" class="w-4 h-4 accent-cyan-600 cursor-pointer shrink-0">
+                            <span class="text-slate-800 dark:text-slate-200">${opt}</span>
+                        </label>
+                    `;
+                });
+
+                qDiv.innerHTML = `
+                    <h4 class="font-extrabold text-slate-900 dark:text-white text-sm sm:text-base mb-2">${qObj.q}</h4>
+                    <div>${optionsHTML}</div>
+                    <div id="q-${qIndex}-exp" class="hidden mt-3 text-xs p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-800 dark:text-cyan-200">
+                        <i class="fa-solid fa-circle-info mr-1.5 text-cyan-500"></i>${qObj.exp}
+                    </div>
+                `;
+                container.appendChild(qDiv);
+            });
+        }
+
+        function submitQuiz() {
+            let score = 0;
+            let answeredAll = true;
+
+            quizQuestions.forEach((_, qIndex) => {
+                if (!document.querySelector(`input[name="quiz-q-${qIndex}"]:checked`)) {
+                    answeredAll = false;
+                }
+            });
+
+            if (!answeredAll) {
+                showToast(`කරුණාකර සියලුම ප්‍රශ්න ${quizQuestions.length} සඳහා පිළිතුරු තෝරන්න.`, "warning");
+                return;
+            }
+
+            quizQuestions.forEach((qObj, qIndex) => {
+                const selectedVal = parseInt(document.querySelector(`input[name="quiz-q-${qIndex}"]:checked`).value);
+                
+                qObj.options.forEach((_, idx) => {
+                    const label = document.getElementById(`q-${qIndex}-opt-${idx}`);
+                    label.classList.remove('bg-emerald-500/15', 'border-emerald-500', 'bg-rose-500/15', 'border-rose-500');
+                });
+
+                const correctLabel = document.getElementById(`q-${qIndex}-opt-${qObj.answer}`);
+                correctLabel.classList.add('bg-emerald-500/15', 'border-emerald-500', 'font-bold');
+
+                if (selectedVal === qObj.answer) {
+                    score++;
+                } else {
+                    const wrongLabel = document.getElementById(`q-${qIndex}-opt-${selectedVal}`);
+                    wrongLabel.classList.add('bg-rose-500/15', 'border-rose-500');
+                }
+
+                // Show explanation
+                document.getElementById(`q-${qIndex}-exp`).classList.remove('hidden');
+            });
+
+            const resultBox = document.getElementById('quiz-result-box');
+            const scoreNum = document.getElementById('quiz-score-number');
+            const scoreTitle = document.getElementById('quiz-score-title');
+            const scoreFeedback = document.getElementById('quiz-score-feedback');
+
+            resultBox.classList.remove('hidden');
+            scoreNum.textContent = `${score}/${quizQuestions.length}`;
+
+            if (score >= 6) {
+                scoreTitle.textContent = "අති විශිෂ්ටයි! (Smart Principal Award)";
+                scoreFeedback.textContent = "ඔබ AI මෙවලම්, WhatsApp සුහුරු පරිපාලනය සහ සයිබර් ආරක්ෂාව පිළිබඳ ඉහළම අවබෝධයකින් පසුවේ.";
+                launchConfetti();
+            } else if (score >= 4) {
+                scoreTitle.textContent = "ඉතා හොඳයි!";
+                scoreFeedback.textContent = "තවදුරටත් ප්‍රායෝගික මෙවලම් අත්හදා බැලීමෙන් ඔබේ පාසල 100%ක් ඩිජිටල්කරණය කළ හැක.";
+            } else {
+                scoreTitle.textContent = "හොඳ උත්සාහයක්!";
+                scoreFeedback.textContent = "ඉහත පැහැදිලි කිරීම් නැවත කියවා කරුණු තහවුරු කර ගන්න.";
+            }
+
+            resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function resetQuiz() {
+            renderQuiz();
+            document.getElementById('quiz-result-box').classList.add('hidden');
+        }
+
+        function launchConfetti() {
+            const colors = ['#38bdf8', '#10b981', '#fbbf24', '#f43f5e', '#a855f7'];
+            for (let i = 0; i < 65; i++) {
+                const conf = document.createElement('div');
+                conf.className = 'confetti rounded-sm';
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                conf.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                conf.style.animationDelay = (Math.random() * 0.5) + 's';
+                document.body.appendChild(conf);
+                setTimeout(() => conf.remove(), 4500);
+            }
+        }
+
+        // 10. CLIPBOARD & TOASTS
+        function copyTextFromElement(elementId) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+
+            const textToCopy = el.textContent.replace(/^"|"$/g, '').trim();
+            const tempTextArea = document.createElement("textarea");
+            tempTextArea.value = textToCopy;
+            tempTextArea.style.position = "fixed";
+            tempTextArea.style.left = "-9999px";
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            
+            try {
+                document.execCommand('copy');
+                showToast("විධානය (Prompt) පිටපත් කර ගන්නා ලදී! දැන් AI වෙත Paste කරන්න.", "success");
+            } catch (err) {
+                showToast("පිටපත් කිරීමට නොහැකි විය.", "warning");
+            }
+            
+            document.body.removeChild(tempTextArea);
+        }
+
+        function showToast(message, type = "success") {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const bgColor = type === 'success' ? 'bg-slate-900 border-emerald-400 text-white' : 
+                            type === 'warning' ? 'bg-amber-600 border-amber-200 text-white' : 
+                            'bg-slate-800 border-cyan-400 text-white';
+            
+            const icon = type === 'success' ? 'fa-circle-check text-emerald-400' : 
+                         type === 'warning' ? 'fa-triangle-exclamation text-amber-200' : 
+                         'fa-circle-info text-cyan-400';
+
+            toast.className = `${bgColor} border-l-4 px-4 py-3 rounded-xl shadow-2xl text-xs sm:text-sm font-semibold flex items-center gap-3 transition-all duration-300 transform translate-y-2 opacity-0 pointer-events-auto`;
+            toast.innerHTML = `<i class="fa-solid ${icon} text-base"></i><span>${message}</span>`;
+
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
